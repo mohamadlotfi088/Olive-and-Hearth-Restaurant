@@ -53,6 +53,8 @@ export function setQuantity(id: string, quantity: number) {
 
 export const addToCart = (id: string) => setQuantity(id, (read()[id] ?? 0) + 1);
 export const clearCart = () => write({});
+export const getCart = read;
+export const replaceCart = write;
 
 /** null while rendering on the server */
 export function useCart(): CartItems | null {

@@ -1,22 +1,23 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { clearCart } from "@/lib/cart";
 import { logout } from "@/services/auth.service";
 
 export function useLogout() {
-  const router = useRouter();
-  const pathname = usePathname();
   const [error, setError] = useState("");
 
   async function handleLogout() {
     setError("");
     try {
       await logout();
-      // The account page makes no sense when logged out
-      if (pathname.startsWith("/profile")) router.replace("/");
-      // The server re-reads the cookies and the header returns to the logged-out state
-      router.refresh();
+      // The cart is saved in the account, so only the browser copy is cleared
+      clearCart();
+      try {
+        localStorage.removeItem("orderNotes");
+      } catch {}
+      // A full load of the home page also drops any cached private pages
+      window.location.replace("/");
     } catch {
       setError("Logout failed. Please try again.");
     }

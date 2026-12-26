@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import HeaderIcon from "@/components/HeaderIcon";
 import ThemeToggle from "@/components/ThemeToggle";
+import CartSync from "@/components/CartSync";
 import LoginModal from "@/components/auth/LoginModal";
 import UserMenu from "@/components/auth/UserMenu";
 import NavDropdown, { type NavItem } from "@/components/layout/NavDropdown";
@@ -197,6 +198,7 @@ export default function Header({ isLoggedIn }: { isLoggedIn: boolean }) {
       </nav>
 
       {loginOpen && !isLoggedIn && <LoginModal onClose={() => setLoginOpen(false)} />}
+      <CartSync isLoggedIn={isLoggedIn} />
     </header>
   );
 }

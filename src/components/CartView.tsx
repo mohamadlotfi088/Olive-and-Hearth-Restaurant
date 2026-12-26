@@ -77,7 +77,7 @@ export default function CartView({ isLoggedIn }: { isLoggedIn: boolean }) {
               <div className="flex justify-between py-3 font-bold"><dt>Total</dt><dd className="text-primary">{money(total)}</dd></div>
             </dl>
             {isLoggedIn ? (
-              <button type="button" disabled className="w-full rounded bg-gray-2 py-2 text-gray-5">Checkout (coming soon)</button>
+              <Link href="/checkout" className="block w-full rounded bg-primary py-2 text-center text-white hover:bg-shade-1">Complete Information</Link>
             ) : (
               <button type="button" onClick={() => window.dispatchEvent(new Event("open-login"))} className="w-full rounded bg-primary py-2 text-white hover:bg-shade-1">
                 Log In / Sign Up
