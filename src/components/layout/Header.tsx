@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import HeaderIcon from "@/components/HeaderIcon";
 import LoginModal from "@/components/auth/LoginModal";
@@ -48,6 +48,13 @@ export default function Header({ isLoggedIn }: { isLoggedIn: boolean }) {
   const [open, setOpen] = useState(false);
   const [subOpen, setSubOpen] = useState<string | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
+
+  // Other pages (the cart) can ask for the login dialog
+  useEffect(() => {
+    const openLogin = () => setLoginOpen(true);
+    window.addEventListener("open-login", openLogin);
+    return () => window.removeEventListener("open-login", openLogin);
+  }, []);
 
   return (
     <header className="relative border-b border-gray-2 bg-white">

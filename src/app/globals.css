@@ -20,6 +20,18 @@
   --color-accent: #ad9066;
   --color-cream: #f7f4ed;
 
+  --animate-drop-in: drop-in 0.35s ease-out;
+  @keyframes drop-in {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
   --color-white: #ffffff;
   --color-gray-1: #f9f9f9;
   --color-gray-2: #e1e1e1;

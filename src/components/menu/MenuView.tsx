@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import FoodCard from "@/components/menu/FoodCard";
 import type { MenuSection } from "@/data/menu";
 
@@ -14,12 +14,23 @@ const sortChips: { id: Sort; label: string }[] = [
 
 const chipClass = (active: boolean) =>
   `shrink-0 rounded border px-3 py-1 text-caption-md transition-colors lg:px-4 lg:text-body-sm ${
-    active ? "border-primary bg-primary text-white" : "border-gray-4 text-gray-8 hover:border-primary hover:text-primary"
+    active ? "border-primary bg-primary text-white" : "border-gray-4 bg-white text-gray-8 hover:border-primary hover:text-primary"
   }`;
 
 export default function MenuView({ sections }: { sections: MenuSection[] }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort | null>(null);
+  const [stuck, setStuck] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
+
+  // The bar is stuck once the marker above it scrolls past the top of the screen
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    if (sentinel.current) observer.observe(sentinel.current);
+    return () => observer.disconnect();
+  }, []);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -73,7 +84,12 @@ export default function MenuView({ sections }: { sections: MenuSection[] }) {
         </Link>
       </div>
 
-      <div className="sticky top-0 z-30 -mx-4 flex gap-2 overflow-x-auto border-b border-gray-3 bg-cream px-4 py-2 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:py-3">
+      <div ref={sentinel} aria-hidden="true" className="-mb-4 h-px lg:-mb-6" />
+      <div
+        className={`sticky top-0 z-30 -mx-4 flex gap-2 overflow-x-auto px-4 py-2 transition-colors duration-300 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-3 lg:py-3 ${
+          stuck ? "animate-drop-in rounded-b-2xl bg-accent shadow-lg motion-reduce:animate-none" : "bg-tint-2 lg:rounded-xl"
+        }`}
+      >
         {sections.map((section) => (
           <button key={section.id} type="button" onClick={() => scrollTo(section.id)} className={chipClass(false)}>
             {section.title}

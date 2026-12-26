@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { addToCart, useCart } from "@/lib/cart";
+import QuantityStepper from "@/components/QuantityStepper";
 import type { Dish } from "@/data/menu";
 
 const formatPrice = (value: number) => `$${value.toFixed(2)}`;
@@ -27,12 +29,13 @@ function Stars({ value }: { value: number }) {
 
 export default function FoodCard({ dish }: { dish: Dish }) {
   const [liked, setLiked] = useState(false);
+  const inCart = useCart()?.[dish.id] ?? 0;
   const [imageFailed, setImageFailed] = useState(false);
 
   const oldPrice = dish.discount ? Math.round((dish.price / (1 - dish.discount / 100)) * 2) / 2 : null;
 
   return (
-    <article className="flex overflow-hidden rounded border border-gray-3 bg-white">
+    <article className="flex overflow-hidden rounded-2xl border border-accent bg-white">
       <div className="relative w-24 shrink-0 self-stretch bg-gray-3 sm:w-32 lg:w-44">
         {imageFailed ? (
           <span className="absolute inset-0 flex items-center justify-center text-gray-5" aria-hidden="true">
@@ -89,12 +92,17 @@ export default function FoodCard({ dish }: { dish: Dish }) {
           </div>
         </div>
 
-        <button
-          type="button"
-          className="mt-1 rounded bg-primary py-1 text-caption-md text-white transition-colors hover:bg-shade-1 lg:py-2 lg:text-button-lg"
-        >
-          Add to Cart
-        </button>
+        {inCart > 0 ? (
+          <QuantityStepper id={dish.id} name={dish.name} quantity={inCart} className="mt-1 flex-row-reverse lg:py-1" />
+        ) : (
+          <button
+            type="button"
+            onClick={() => addToCart(dish.id)}
+            className="mt-1 rounded bg-primary py-1 text-caption-md text-white transition-colors hover:bg-shade-1 lg:py-2 lg:text-button-lg"
+          >
+            Add to Cart
+          </button>
+        )}
       </div>
     </article>
   );
