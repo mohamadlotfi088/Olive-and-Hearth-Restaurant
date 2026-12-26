@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// آیکن‌های ساده‌ی خطی؛ بعداً با آیکن‌های فیگما عوض می‌شوند
 const iconProps = {
   viewBox: "0 0 24 24",
   fill: "none",
@@ -57,10 +56,8 @@ export default function AboutSection() {
   return (
     <section
       aria-labelledby="about-title"
-      // تمام‌عرض: از کادر max-w-6xl والد بیرون می‌زند
       className="relative isolate mx-[calc(50%-50vw)] bg-shade-7 bg-[url(/home/about-bg.jpg)] bg-cover bg-center text-white"
     >
-      {/* لایه‌ی تیره برای خوانا ماندن متن روی عکس */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-shade-7/60" />
 
       <div className="mx-auto grid max-w-site gap-6 px-4 py-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-16">

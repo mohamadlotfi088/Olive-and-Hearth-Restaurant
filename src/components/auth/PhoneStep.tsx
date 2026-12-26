@@ -7,7 +7,6 @@ import { OTP_LIFETIME_MS, requestOtp, type OtpSession } from "@/services/auth.se
 import { toLatinDigits } from "@/lib/digits";
 
 type Props = {
-  /** نشست قبلی (اگر کاربر از مرحله‌ی کد برگشته تا شماره را ویرایش کند) */
   session: OtpSession | null;
   onSent: (session: OtpSession) => void;
   onClose: () => void;
@@ -35,7 +34,6 @@ export default function PhoneStep({ session, onSent, onClose }: Props) {
     setTouched(true);
     if (!isValid || loading) return;
 
-    // کد قبلیِ همین شماره هنوز معتبر است؛ بک‌اند کد جدید نمی‌دهد، پس همان را ادامه می‌دهیم.
     if (session && session.mobile === digits && session.expiresAt > Date.now()) {
       onSent(session);
       return;
@@ -80,7 +78,7 @@ export default function PhoneStep({ session, onSent, onClose }: Props) {
             dir="ltr"
             value={phone}
             onChange={(e) => {
-              setPhone(e.target.value.replace(/[^0-9۰-۹٠-٩]/g, ""));
+              setPhone(e.target.value.replace(/[^0-9\u06F0-\u06F9\u0660-\u0669]/g, ""));
               setServerError("");
             }}
             onBlur={() => setTouched(true)}

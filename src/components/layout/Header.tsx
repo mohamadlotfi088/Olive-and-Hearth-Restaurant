@@ -51,7 +51,6 @@ export default function Header({ isLoggedIn }: { isLoggedIn: boolean }) {
 
   return (
     <header className="relative border-b border-gray-2 bg-white">
-      {/* موبایل: سه ستون (منو | لوگو | آیکن‌ها) — دسکتاپ: لوگو، لینک‌ها، آیکن‌ها */}
       <div className="mx-auto grid max-w-site grid-cols-[1fr_auto_1fr] items-center px-4 py-3 lg:flex lg:justify-between lg:px-4 lg:py-4">
         <button
           type="button"
@@ -125,7 +124,6 @@ export default function Header({ isLoggedIn }: { isLoggedIn: boolean }) {
         </div>
       </div>
 
-      {/* منوی موبایل: روی صفحه باز می‌شود و محتوا را جابه‌جا نمی‌کند */}
       {open && (
         <div aria-hidden="true" onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-black/50 lg:hidden" />
       )}

@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
-/* پالت رنگی ترخینه (از فیگما) */
 @theme {
-  /* رنگ اصلی */
   --color-tint-1: #f4eae6;
   --color-tint-2: #e6d3cd;
   --color-tint-3: #d3b0aa;
@@ -19,11 +17,9 @@
   --color-shade-6: #1b0000;
   --color-shade-7: #120000;
 
-  /* رنگ‌های مکمل */
   --color-accent: #ad9066;
   --color-cream: #f7f4ed;
 
-  /* خنثی */
   --color-white: #ffffff;
   --color-gray-1: #f9f9f9;
   --color-gray-2: #e1e1e1;
@@ -35,7 +31,6 @@
   --color-gray-8: #353535;
   --color-black: #0c0c0c;
 
-  /* وضعیت */
   --color-error: #c30000;
   --color-error-light: #ed2e2e;
   --color-error-extralight: #fff2f2;
@@ -46,10 +41,8 @@
   --color-warning-light: #f4b740;
   --color-warning-extralight: #fff8e1;
 
-  /* عرض محتوای صفحه‌ها (max-w-site): حدود ۱۲۲۸px محتوا + ۱۶px کناره در هر طرف، طبق قاب ۱۴۴۰ فیگما */
   --container-site: 78.75rem;
 
-  /* تایپوگرافی (نام-وزن-اندازه-ارتفاع از فیگما) */
   --text-display-1: 4rem;
   --text-display-1--line-height: 1.4;
   --text-display-1--font-weight: 700;
@@ -131,7 +124,6 @@ body {
   }
 }
 
-/* Tailwind v4 به‌صورت پیش‌فرض روی دکمه‌ها نشانگر دست نمی‌گذارد. */
 @layer base {
   button:not(:disabled),
   [role="button"]:not(:disabled) {

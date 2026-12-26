@@ -1,14 +1,11 @@
 type IconProps = {
-  /** نام فایل داخل public/icons. بدون پسوند ("user") یا با پسوند ("arrow-down.svg") */
   name: string;
   size?: number;
   className?: string;
 };
 
-// پسوند پیش‌فرض وقتی نام بدون پسوند است. بعد از Export مجدد به SVG این را "svg" کنید.
 const DEFAULT_EXT = "png";
 
-// رنگ آیکن از رنگ متن (text-*) گرفته می‌شود. فقط کانال آلفا (شفافیت) تصویر مهم است.
 export default function Icon({ name, size = 24, className = "" }: IconProps) {
   const file = name.includes(".") ? name : `${name}.${DEFAULT_EXT}`;
   const url = `url(/icons/${file})`;

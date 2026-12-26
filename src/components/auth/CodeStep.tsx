@@ -25,7 +25,6 @@ export default function CodeStep({ session, onEdit, onResent, onSuccess }: Props
   const [loading, setLoading] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const refs = useRef<(HTMLInputElement | null)[]>([]);
-  // جلوگیری از دو درخواست هم‌زمان (ارسال خودکار + کلیک دکمه).
   const inFlight = useRef(false);
 
   const remaining = Math.max(0, Math.ceil((session.expiresAt - now) / 1000));
@@ -49,7 +48,6 @@ export default function CodeStep({ session, onEdit, onResent, onSuccess }: Props
     setCode(next);
     setError("");
     refs.current[Math.min(start + chars.length, CODE_LENGTH - 1)]?.focus();
-    // با پر شدن هر پنج رقم، کد خودکار بررسی می‌شود.
     if (next.every(Boolean)) void verify(next.join(""));
   }
 
@@ -112,7 +110,6 @@ export default function CodeStep({ session, onEdit, onResent, onSuccess }: Props
       <p className="mt-3 text-center text-body-md text-gray-7 lg:text-caption-md">
         We sent a 5-digit code to <bdi dir="ltr">{formatMobile(session.mobile)}</bdi>.
       </p>
-      {/* TODO: بعد از وصل شدن پیامک این بخش حذف شود. فقط در محیط توسعه دیده می‌شود. */}
       {process.env.NODE_ENV !== "production" && session.devCode && (
         <p className="mt-2 text-caption-md text-warning">Code (development only): {session.devCode}</p>
       )}

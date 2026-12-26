@@ -26,7 +26,6 @@ export default function MenuView({ sections }: { sections: MenuSection[] }) {
     return sections
       .map((section) => {
         const dishes = section.dishes.filter((d) => !q || d.name.toLowerCase().includes(q) || d.description.toLowerCase().includes(q));
-        // پرفروش‌ترین: آمار فروش نداریم، فعلاً بر اساس امتیاز مرتب می‌شود
         if (sort === "popular") dishes.sort((a, b) => b.rating - a.rating);
         if (sort === "cheap") dishes.sort((a, b) => a.price - b.price);
         return { ...section, dishes };
@@ -38,7 +37,6 @@ export default function MenuView({ sections }: { sections: MenuSection[] }) {
 
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
-      {/* جستجو و تکمیل خرید */}
       <div className="flex items-center gap-3">
         <label className="relative flex-1">
           <span className="sr-only">Search dishes</span>
@@ -75,7 +73,6 @@ export default function MenuView({ sections }: { sections: MenuSection[] }) {
         </Link>
       </div>
 
-      {/* میان‌بر بخش‌ها و مرتب‌سازی */}
       <div className="sticky top-0 z-30 -mx-4 flex gap-2 overflow-x-auto border-b border-gray-3 bg-cream px-4 py-2 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:py-3">
         {sections.map((section) => (
           <button key={section.id} type="button" onClick={() => scrollTo(section.id)} className={chipClass(false)}>

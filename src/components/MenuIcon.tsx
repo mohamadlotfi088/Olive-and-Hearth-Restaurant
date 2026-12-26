@@ -8,7 +8,6 @@ const icons = {
 
 export type MenuIconName = keyof typeof icons;
 
-// آیکن‌های خطی منوی حساب کاربری (هم در منوی هدر، هم در سایدبار پروفایل)
 export default function MenuIcon({ name, size = 20 }: { name: MenuIconName; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -14,7 +14,6 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
     <>
       <h1 className="sr-only">Our Menu</h1>
 
-      {/* نوار دسته‌ها؛ تمام‌عرض و چسبیده به اسلایدر */}
       <nav aria-label="Menu categories" className="-mt-4 mb-4 mx-[calc(50%-50vw)] bg-gray-3 lg:mb-6">
         <ul className="mx-auto flex max-w-site items-center justify-center gap-6 px-4 lg:gap-10">
           {menuCategories.map((c) => {

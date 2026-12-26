@@ -7,8 +7,6 @@ import CodeStep from "@/components/auth/CodeStep";
 import PhoneStep from "@/components/auth/PhoneStep";
 import type { OtpSession } from "@/services/auth.service";
 
-// موبایل: تمام‌صفحه — دسکتاپ (lg به بالا): پنجره‌ی وسط صفحه با پس‌زمینه‌ی تیره.
-// با unmount شدن، همه‌ی state ها (شماره، کد) خودکار پاک می‌شود.
 export default function LoginModal({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [session, setSession] = useState<OtpSession | null>(null);
@@ -84,7 +82,6 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
             onResent={setSession}
             onSuccess={() => {
               onClose();
-              // تا سرور کوکی جدید را بخواند و هدر به حالت واردشده برود.
               router.refresh();
             }}
           />

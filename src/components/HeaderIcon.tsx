@@ -1,4 +1,3 @@
-// آیکن‌های هدر به‌صورت SVG تا رنگشان از پالت سایت گرفته شود
 const paths: Record<string, string> = {
   user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6",
   "shopping-cart": "M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01",

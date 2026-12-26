@@ -5,29 +5,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 
-// نسخه‌ی 2x (720×352)؛ برای موبایل رتینا هم مناسب است
 const slides = [1, 2, 3, 4, 5, 6].map((n) => `/slider/descSlider-${n}.png`);
 
-// حداقل جابه‌جایی انگشت برای عوض شدن اسلاید
 const SWIPE_DISTANCE = 40;
 
-// فاصله‌ی عوض شدن خودکار اسلاید (میلی‌ثانیه)
 const AUTOPLAY_DELAY = 5000;
 
 export default function HeroSlider() {
-  // صفحه‌ی اصلی متن و دکمه‌ی خودش را دارد؛ بقیه‌ی صفحه‌ها فقط شعار (طبق فیگما)
   const isHome = usePathname() === "/";
   const [index, setIndex] = useState(0);
   const touchStart = useRef<number | null>(null);
 
   const go = (next: number) => setIndex((next + slides.length) % slides.length);
 
-  // با ماوس روی اسلایدر یا فوکوس کیبورد، چرخش متوقف می‌شود
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const paused = hovered || focused;
 
-  // وابستگی به index یعنی بعد از هر کلیک، زمان از اول شمرده می‌شود
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setTimeout(() => setIndex((index + 1) % slides.length), AUTOPLAY_DELAY);
@@ -80,12 +74,10 @@ export default function HeroSlider() {
             </Link>
           </>
         ) : (
-          // عنوان h1 هر صفحه را خود صفحه می‌دهد؛ اینجا فقط شعار است
           <p className="text-body-sm font-bold text-white lg:text-h2">Enjoy healthy, plant-based food at Olive &amp; Hearth!</p>
         )}
       </div>
 
-      {/* فلش‌ها فقط در دسکتاپ؛ در راست‌به‌چپ، فلش راست = قبلی */}
       {[
         { label: "Previous slide", step: -1, pos: "left-4", path: "M15 5l-7 7 7 7" },
         { label: "Next slide", step: 1, pos: "right-4", path: "M9 5l7 7-7 7" },
@@ -103,7 +95,6 @@ export default function HeroSlider() {
         </button>
       ))}
 
-      {/* زبانه‌ی سفید پایین اسلایدر با نقطه‌ها */}
       <div className="absolute bottom-0 left-1/2 h-3 w-24 -translate-x-1/2 lg:h-6 lg:w-40">
         <svg className="absolute inset-0 size-full fill-white" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 24C16 24 14 0 34 0H126C146 0 144 24 160 24Z" />

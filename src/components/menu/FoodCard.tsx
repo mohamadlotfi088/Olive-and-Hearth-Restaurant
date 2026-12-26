@@ -27,7 +27,6 @@ function Stars({ value }: { value: number }) {
 
 export default function FoodCard({ dish }: { dish: Dish }) {
   const [liked, setLiked] = useState(false);
-  // اگر فایل عکس هنوز در public/menu نباشد، به‌جای عکس خراب یک کاشی خاکستری می‌گذاریم
   const [imageFailed, setImageFailed] = useState(false);
 
   const oldPrice = dish.discount ? Math.round((dish.price / (1 - dish.discount / 100)) * 2) / 2 : null;
@@ -90,7 +89,6 @@ export default function FoodCard({ dish }: { dish: Dish }) {
           </div>
         </div>
 
-        {/* TODO: بعد از ساخت سبد خرید به آن وصل شود */}
         <button
           type="button"
           className="mt-1 rounded bg-primary py-1 text-caption-md text-white transition-colors hover:bg-shade-1 lg:py-2 lg:text-button-lg"

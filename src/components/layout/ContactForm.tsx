@@ -9,7 +9,6 @@ export default function ContactForm() {
       className="flex flex-col gap-3"
       onSubmit={(e) => {
         e.preventDefault();
-        // TODO: اتصال به API پیام‌ها (POST /contact/add)؛ این مسیر در بک‌اند فعلی توکن می‌خواهد.
       }}
     >
       <div className="grid gap-3 sm:grid-cols-2">

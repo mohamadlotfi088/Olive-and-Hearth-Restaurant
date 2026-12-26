@@ -13,7 +13,6 @@ type Props = {
   items: NavItem[];
 };
 
-// لینک هدر با منوی بازشونده: با ماوس یا فوکوس کیبورد باز می‌شود، با Esc یا کلیک بیرون بسته می‌شود.
 export default function NavDropdown({ href, label, active, items }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -54,7 +53,6 @@ export default function NavDropdown({ href, label, active, items }: Props) {
         <Icon name="arrow-down" size={16} className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </Link>
 
-      {/* pt-2 فاصله‌ی بین لینک و منو را پر می‌کند تا با حرکت ماوس منو نبندد */}
       <div
         className={`absolute left-0 top-full z-50 pt-2 transition-opacity duration-150 ${
           open ? "visible opacity-100" : "invisible opacity-0"

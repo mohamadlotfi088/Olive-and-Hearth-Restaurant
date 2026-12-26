@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-// عکس‌ها را در public/home بگذارید
 const branches = [
   {
     name: "Downtown",
@@ -37,7 +36,6 @@ export default function BranchesPreview() {
               href="/branches"
               className="group flex overflow-hidden rounded border border-gray-3 bg-white transition-colors hover:border-primary lg:h-full lg:flex-col"
             >
-              {/* موبایل: عکس سمت چپ؛ دسکتاپ: عکس بالای کارت */}
               <div className="relative order-2 min-h-24 w-28 shrink-0 bg-gray-3 lg:order-1 lg:aspect-[5/4] lg:min-h-0 lg:w-full">
                 <Image
                   src={branch.image}
@@ -51,7 +49,6 @@ export default function BranchesPreview() {
               <div className="order-1 flex flex-1 flex-col justify-center gap-1 p-3 lg:order-2 lg:items-center lg:gap-2 lg:p-4 lg:text-center">
                 <h3 className="text-caption-lg lg:text-h5">{branch.name}</h3>
                 <p className="line-clamp-2 text-caption-md text-gray-7 lg:text-body-sm">{branch.address}</p>
-                {/* دکمه فقط در دسکتاپ و با هاور دیده می‌شود (جای آن همیشه رزرو است) */}
                 <span className="invisible mt-2 hidden rounded border border-primary px-6 py-1 text-button-sm text-primary group-hover:visible group-focus-visible:visible lg:inline-block lg:text-button-lg">
                   View Location
                 </span>

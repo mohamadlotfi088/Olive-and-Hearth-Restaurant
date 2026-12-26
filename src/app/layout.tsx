@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // کوکی httpOnly فقط سمت سرور خوانده می‌شود؛ هدر وضعیت ورود را از اینجا می‌گیرد.
   const isLoggedIn = (await cookies()).has("accessToken");
 
   return (

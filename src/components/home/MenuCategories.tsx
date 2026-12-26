@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-// عکس‌ها (PNG بدون پس‌زمینه) را در public/home بگذارید
 const categories = [
   { label: "Main Courses", image: "/home/menu-main.png" },
   { label: "Appetizers", image: "/home/menu-appetizer.png" },
