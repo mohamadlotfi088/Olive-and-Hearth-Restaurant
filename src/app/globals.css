@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* پالت رنگی ترخینه (از فیگما) */
+@theme {
+  /* رنگ اصلی */
+  --color-tint-1: #f4eae6;
+  --color-tint-2: #e6d3cd;
+  --color-tint-3: #d3b0aa;
+  --color-tint-4: #bb8a84;
+  --color-tint-5: #a0615c;
+  --color-tint-6: #853c38;
+  --color-tint-7: #6d1c1b;
+  --color-primary: #550000;
+  --color-shade-1: #4c0000;
+  --color-shade-2: #430000;
+  --color-shade-3: #3a0000;
+  --color-shade-4: #300000;
+  --color-shade-5: #260000;
+  --color-shade-6: #1b0000;
+  --color-shade-7: #120000;
+
+  /* رنگ‌های مکمل */
+  --color-accent: #ad9066;
+  --color-cream: #f7f4ed;
+
+  /* خنثی */
+  --color-white: #ffffff;
+  --color-gray-1: #f9f9f9;
+  --color-gray-2: #e1e1e1;
+  --color-gray-3: #ededed;
+  --color-gray-4: #cbcbcb;
+  --color-gray-5: #adadad;
+  --color-gray-6: #757575;
+  --color-gray-7: #717171;
+  --color-gray-8: #353535;
+  --color-black: #0c0c0c;
+
+  /* وضعیت */
+  --color-error: #c30000;
+  --color-error-light: #ed2e2e;
+  --color-error-extralight: #fff2f2;
+  --color-success: #00966d;
+  --color-success-light: #00ba88;
+  --color-success-extralight: #f3fdfa;
+  --color-warning: #a9791c;
+  --color-warning-light: #f4b740;
+  --color-warning-extralight: #fff8e1;
+
+  /* عرض محتوای صفحه‌ها (max-w-site): حدود ۱۲۲۸px محتوا + ۱۶px کناره در هر طرف، طبق قاب ۱۴۴۰ فیگما */
+  --container-site: 78.75rem;
+
+  /* تایپوگرافی (نام-وزن-اندازه-ارتفاع از فیگما) */
+  --text-display-1: 4rem;
+  --text-display-1--line-height: 1.4;
+  --text-display-1--font-weight: 700;
+  --text-display-2: 3.5rem;
+  --text-display-2--line-height: 1.2;
+  --text-display-2--font-weight: 700;
+
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.4;
+  --text-h1--font-weight: 700;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.4;
+  --text-h2--font-weight: 700;
+  --text-h3: 1.625rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--font-weight: 700;
+  --text-h4: 1.375rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 700;
+  --text-h5: 1.25rem;
+  --text-h5--line-height: 1.4;
+  --text-h5--font-weight: 700;
+  --text-h6: 1rem;
+  --text-h6--line-height: 1.4;
+  --text-h6--font-weight: 700;
+  --text-h7: 1.25rem;
+  --text-h7--line-height: 1.8;
+  --text-h7--font-weight: 600;
+
+  --text-body-xl: 1.125rem;
+  --text-body-xl--line-height: 1.6;
+  --text-body-xl--font-weight: 400;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.8;
+  --text-body-sm--font-weight: 400;
+
+  --text-caption-md: 0.75rem;
+  --text-caption-md--line-height: 1.8;
+  --text-caption-md--font-weight: 400;
+  --text-caption-lg: 0.875rem;
+  --text-caption-lg--line-height: 1.8;
+  --text-caption-lg--font-weight: 700;
+  --text-caption-sm: 0.625rem;
+  --text-caption-sm--line-height: 1.8;
+  --text-caption-sm--font-weight: 700;
+
+  --text-button-lg: 1rem;
+  --text-button-lg--line-height: 1.8;
+  --text-button-lg--font-weight: 500;
+  --text-button-sm: 0.875rem;
+  --text-button-sm--line-height: 1.5rem;
+  --text-button-sm--font-weight: 500;
+
+  --text-overline-lg: 1rem;
+  --text-overline-lg--line-height: 1.8;
+  --text-overline-lg--font-weight: 400;
+  --text-overline-sm: 0.75rem;
+  --text-overline-sm--line-height: normal;
+  --text-overline-sm--font-weight: 700;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-cream);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading), Georgia, serif;
+  }
+}
+
+/* Tailwind v4 به‌صورت پیش‌فرض روی دکمه‌ها نشانگر دست نمی‌گذارد. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

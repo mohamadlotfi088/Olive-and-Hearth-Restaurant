@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+
+# Local notes and unused files
+ISSUES.md
+CONTEXT.md
+AGENTS.md
+src/fonts/
