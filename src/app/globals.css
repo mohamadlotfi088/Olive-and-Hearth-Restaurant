@@ -127,6 +127,54 @@ body {
   background-color: var(--color-cream);
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-cream: #171211;
+  --color-tint-1: #3a2422;
+  --color-tint-2: #3f2a27;
+  --color-gray-1: #221c1b;
+  --color-gray-2: #3a3231;
+  --color-gray-3: #352d2c;
+  --color-gray-4: #554a48;
+  --color-gray-5: #8d8381;
+  --color-gray-6: #aaa09e;
+  --color-gray-7: #bfb5b3;
+  --color-gray-8: #ece6e4;
+}
+
+/* The footer keeps its own colors */
+html[data-theme="dark"] footer {
+  --color-gray-1: #f9f9f9;
+  --color-gray-2: #e1e1e1;
+  --color-gray-3: #ededed;
+  --color-gray-4: #cbcbcb;
+  --color-gray-8: #353535;
+}
+
+html[data-theme="dark"] body {
+  color: #ece6e4;
+}
+
+html[data-theme="dark"] .bg-white {
+  background-color: #231c1b;
+}
+
+/* Burgundy text is unreadable on dark surfaces */
+html[data-theme="dark"] .text-primary,
+html[data-theme="dark"] .hover\:text-primary:hover {
+  color: #e8a9a0;
+}
+
+html[data-theme="dark"] .border-primary {
+  border-color: #e8a9a0;
+}
+
+/* Light backing so the logo stays readable */
+html[data-theme="dark"] img[alt="Olive & Hearth"] {
+  background: #f7f4ed;
+  border-radius: 9999px;
+}
+
 @layer base {
   h1,
   h2,

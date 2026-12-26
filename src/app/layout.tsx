@@ -9,6 +9,8 @@ import "./globals.css";
 const body = DM_Sans({ subsets: ["latin"], display: "swap" });
 const heading = Fraunces({ subsets: ["latin"], display: "swap", variable: "--font-heading" });
 
+const themeScript = `(function(){var m;try{m=localStorage.getItem("theme")}catch(e){}var h=new Date().getHours();var d=m==="dark"||(m!=="light"&&(h>=19||h<7));document.documentElement.dataset.theme=d?"dark":"light"})()`;
+
 export const metadata: Metadata = {
   title: "Olive & Hearth",
   description: "Order food online",
@@ -18,7 +20,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const isLoggedIn = (await cookies()).has("accessToken");
 
   return (
-    <html lang="en" dir="ltr" className={heading.variable}>
+    <html lang="en" dir="ltr" className={heading.variable} suppressHydrationWarning>
+      <head>
+        {/* Sets the theme before the first paint to avoid a light flash */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${body.className} flex min-h-screen flex-col overflow-x-clip`}>
         <Header isLoggedIn={isLoggedIn} />
         <HeroSlider />
