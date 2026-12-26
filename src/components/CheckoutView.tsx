@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import MapPicker from "@/components/MapPicker";
+import PickupBranch from "@/components/PickupBranch";
 import QuantityStepper from "@/components/QuantityStepper";
 import { useCart } from "@/lib/cart";
 import { menus } from "@/data/menu";
@@ -173,6 +174,8 @@ export default function CheckoutView({ userName, userPhone }: { userName: string
               </ul>
             </section>
           )}
+
+          {method === "pickup" && <PickupBranch />}
 
           <label className={`${card} block text-body-md`}>
             Order notes <span className="text-caption-md text-gray-6">(optional)</span>
