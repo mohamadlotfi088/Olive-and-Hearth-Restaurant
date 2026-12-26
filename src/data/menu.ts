@@ -76,7 +76,57 @@ export const mainMenu: MenuSection[] = [
   { id: "sandwich", title: "Sandwiches", dishes: sandwiches },
 ];
 
-/** Only Main Courses has data for now. */
+const dish = (id: string, name: string, description: string, price: number, rating = 4): Dish => ({ id, name, description, price, rating });
+
+// Sample data; add photos as public/menu/<id>.png
+const appetizerMenu: MenuSection[] = [
+  { id: "soups", title: "Soups", dishes: [
+    dish("tomato-basil-soup", "Tomato Basil Soup", "Roasted tomatoes, basil and cream", 7.5, 5),
+    dish("mushroom-soup", "Cream of Mushroom", "Mushrooms, thyme, garlic and cream", 8),
+  ] },
+  { id: "salads", title: "Salads", dishes: [
+    dish("caesar-salad", "Caesar Salad", "Romaine, croutons, Parmesan and dressing", 10, 5),
+    dish("greek-salad", "Greek Salad", "Cucumber, tomato, olives and feta", 9.5),
+  ] },
+  { id: "small-plates", title: "Small Plates", dishes: [
+    dish("bruschetta", "Bruschetta", "Toasted bread, tomato, garlic and basil", 8),
+    dish("garlic-bread", "Garlic Bread", "Baguette, garlic butter and herbs", 6),
+  ] },
+];
+
+const dessertMenu: MenuSection[] = [
+  { id: "cakes", title: "Cakes & Pies", dishes: [
+    dish("cheesecake", "New York Cheesecake", "Cream cheese, biscuit base and berries", 8.5, 5),
+    dish("apple-pie", "Apple Pie", "Apples, cinnamon and butter crust", 7),
+  ] },
+  { id: "ice-cream", title: "Ice Cream", dishes: [
+    dish("vanilla-ice-cream", "Vanilla Ice Cream", "Two scoops of vanilla bean ice cream", 5),
+    dish("chocolate-sundae", "Chocolate Sundae", "Ice cream, chocolate sauce and nuts", 6.5),
+  ] },
+  { id: "puddings", title: "Puddings", dishes: [
+    dish("creme-brulee", "Crème Brûlée", "Vanilla custard with caramelized sugar", 8, 5),
+    dish("chocolate-mousse", "Chocolate Mousse", "Dark chocolate and whipped cream", 7),
+  ] },
+];
+
+const drinkMenu: MenuSection[] = [
+  { id: "hot-drinks", title: "Hot Drinks", dishes: [
+    dish("espresso", "Espresso", "Double shot", 3.5),
+    dish("cappuccino", "Cappuccino", "Espresso, steamed milk and foam", 4.5, 5),
+  ] },
+  { id: "cold-drinks", title: "Cold Drinks", dishes: [
+    dish("iced-tea", "Iced Tea", "Black tea, lemon and mint", 3.5),
+    dish("lemonade", "House Lemonade", "Fresh lemon and sparkling water", 4),
+  ] },
+  { id: "juices", title: "Fresh Juices", dishes: [
+    dish("orange-juice", "Orange Juice", "Freshly squeezed oranges", 5, 5),
+    dish("carrot-juice", "Carrot Ginger Juice", "Carrot, ginger and apple", 5.5),
+  ] },
+];
+
 export const menus: Partial<Record<MenuCategoryId, MenuSection[]>> = {
   main: mainMenu,
+  appetizer: appetizerMenu,
+  dessert: dessertMenu,
+  drink: drinkMenu,
 };
